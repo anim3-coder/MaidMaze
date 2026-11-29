@@ -1,9 +1,10 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/Game/Scripts/UI/TabMenu/PlayerList.uss?fileID=7433441132597879392&amp;guid=c4cf9d126dfddfe4d95a2947eb9bd8b5&amp;type=3#PlayerList"/>
     <ui:VisualElement name="player-entry" class="player-entry">
-        <ui:VisualElement name="player-avatar" class="player-avatar" />
+        <ui:VisualElement name="player-avatar" class="player-avatar"/>
         <ui:VisualElement class="player-info">
-            <ui:Label name="player-name-label" text="PlayerName" class="player-name" />
-            <ui:Label name="player-status-label" text="Готов" class="player-status" />
+            <ui:Label name="player-name-label" text="PlayerName" class="player-name"/>
+            <ui:Label name="player-status-label" text="Готов" class="player-status"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

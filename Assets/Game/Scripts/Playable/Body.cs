@@ -2,6 +2,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Unity.Mathematics;
+
 /// <summary>
 /// Тело, То чем управляет Player.
 /// </summary>
@@ -13,9 +14,23 @@ public class Body : NetworkBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private UI_PlayerName m_playerName;
     [SyncVar] public uint playerNetId;
+
     private InputAction move;
+    private InputAction jump;
     private InputActionAsset asset => InputSystem.actions;
+
+    [Header("Jump")]
+    [SerializeField] private float jumpForce = 6f;
+    [SerializeField] private Transform groundCheck;
+    [SerializeField] private float groundCheckRadius = 0.15f;
+    [SerializeField] private LayerMask groundLayer;
+    [Header("Air Control")]
+    [Tooltip("Скорость изменения X-скорости в воздухе, юниты/сек²")]
+    [SerializeField] private float airAcceleration = 15f;
+    private bool isGrounded;
+
     public void SetPlayerName(string v) => m_playerName.SetName(v);
+
     #region linearVelocity
     [SerializeField] private float smoothing = 0.15f;
     private Vector2 lastPosition;
@@ -42,15 +57,14 @@ public class Body : NetworkBehaviour
     {
         rig.bodyType = RigidbodyType2D.Dynamic;
         move = asset.FindAction("Move");
+        jump = asset.FindAction("Jump");
     }
 
     public Player GetPlayer()
     {
         if (NetworkClient.spawned.TryGetValue(playerNetId, out NetworkIdentity identity))
-        {
             return identity.GetComponent<Player>();
-        }
-        return null; // Объект ещё не заспавнен на этом клиенте или невидим
+        return null;
     }
 
     public override void OnStartClient()
@@ -65,7 +79,7 @@ public class Body : NetworkBehaviour
         else
             UpdateOther();
 
-        if (math.abs(linearVelocity.x) > 0)
+        if (math.abs(linearVelocity.x) > 0 && isGrounded)
         {
             animator.SetBool("IsWalk", true);
             renderer.flipX = linearVelocity.x > 0 ? false : true;
@@ -75,18 +89,42 @@ public class Body : NetworkBehaviour
             animator.SetBool("IsWalk", false);
         }
     }
-    /// <summary>
-    /// Обновление только для владельца тела
-    /// </summary>
+
+    private bool CheckGrounded()
+    {
+        if (groundCheck != null)
+            return Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+
+        return rig.IsTouchingLayers(groundLayer);
+    }
+
     private void UpdateOwned()
     {
-        rig.linearVelocity = new Vector2(move.ReadValue<Vector2>().x * speed, rig.linearVelocity.y);
+        isGrounded = CheckGrounded();
+        float inputX = move.ReadValue<Vector2>().x;
+        float targetX = inputX * speed;
+
+        if (isGrounded)
+        {
+            rig.linearVelocity = new Vector2(targetX, rig.linearVelocity.y);
+        }
+        else
+        {
+            float newX = Mathf.MoveTowards(
+                rig.linearVelocity.x,
+                targetX,
+                airAcceleration * Time.deltaTime);
+
+            rig.linearVelocity = new Vector2(newX, rig.linearVelocity.y);
+        }
+
+        if (isGrounded && jump.WasPressedThisFrame())
+            rig.linearVelocity = new Vector2(rig.linearVelocity.x, jumpForce);
     }
-    /// <summary>
-    /// Обновление для всех кто не владелец
-    /// </summary>
+
     private void UpdateOther()
     {
+        isGrounded = CheckGrounded();
         UpdateLV();
     }
 }
