@@ -209,7 +209,7 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.localization": {
-      "version": "1.5.14",
+      "version": "1.5.13",
       "depth": 1,
       "source": "registry",
       "dependencies": {
@@ -309,7 +309,7 @@
       }
     },
     "com.unity.splines": {
-      "version": "2.9.2",
+      "version": "2.9.0",
       "depth": 1,
       "source": "registry",
       "dependencies": {
