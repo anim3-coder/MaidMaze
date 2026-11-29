@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/Game/Scripts/UI/TabMenu/PlayerList.uss?fileID=7433441132597879392&amp;guid=c4cf9d126dfddfe4d95a2947eb9bd8b5&amp;type=3#PlayerList"/>
-    <ui:VisualElement name="root" style="flex-grow: 1; position: absolute; width: 100%; height: 100%; align-content: center; align-self: center; justify-content: center;">
+    <ui:VisualElement name="root" picking-mode="Ignore" style="flex-grow: 1; position: absolute; width: 100%; height: 100%; align-content: center; align-self: center; justify-content: center;">
         <ui:VisualElement name="player-list-container" class="player-list-container" style="align-self: center; justify-content: center; align-content: auto; position: absolute; right: auto; left: auto; top: auto; bottom: auto; opacity: 1; align-items: stretch; flex-direction: column; margin-top: 0%; margin-right: 0%; margin-bottom: 0%; margin-left: 0%; flex-grow: 1; flex-wrap: nowrap;">
             <ui:Label text="Игроки в лобби" class="player-list-title"/>
             <ui:ListView name="player-list-view" virtualization-method="DynamicHeight" selection-type="None" fixed-item-height="60"/>
