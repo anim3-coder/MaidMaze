@@ -9,6 +9,7 @@
                 <UnityEngine.Localization.LocalizedString property="text" table="GUID:d697420ce0149ab4aadbc783c6165e97" entry="Id(107405692928)"/>
             </Bindings>
         </LocalizedButton>
+        <LocalizedButton text="Tutorial" name="Tutorial" key="tutorial_button" class="default-button" />
         <LocalizedButton text="Settings" name="Settings" key="settings_button" class="default-button">
             <Bindings>
                 <UnityEngine.Localization.LocalizedString property="text" table="GUID:d697420ce0149ab4aadbc783c6165e97" entry="Id(164297232384)"/>
