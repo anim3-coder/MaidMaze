@@ -1,0 +1,54 @@
+.level-selection-container {
+    padding: 20px;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+}
+
+.level-title {
+    font-size: 24px;
+    -unity-font-style: bold;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.level-buttons-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.level-btn {
+    width: 200px;
+    height: 100px;
+    margin: 10px;
+    background-color: #2a2a3a;
+    color: white;
+    border-radius: 8px;
+    font-size: 18px;
+    -unity-font-style: bold;
+    border-width: 2px;
+    border-color: #4caf50;
+}
+
+.level-btn:hover {
+    background-color: #4caf50;
+    color: black;
+}
+
+.difficulty-container {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.difficulty-label {
+    font-size: 18px;
+    color: white;
+    margin-right: 10px;
+}
+
+.difficulty-dropdown {
+    width: 150px;
+    height: 30px;
+}
